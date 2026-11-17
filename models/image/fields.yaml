@@ -1,0 +1,36 @@
+fields:
+    title:
+        label: Title
+        required: true
+        span: left
+        maxLength: 150
+    owner_id:
+        label: Administrator owner
+        type: dropdown
+        span: right
+        placeholder: Select an administrator
+        comment: Required for images created in the backend. Leave empty for member-owned images.
+    description:
+        label: Description
+        type: textarea
+        size: small
+        maxLength: 3000
+    filter:
+        label: Filter
+        type: dropdown
+        span: left
+    status:
+        label: Status
+        type: dropdown
+        span: right
+    image_file:
+        label: Image
+        type: fileupload
+        mode: image
+        required: true
+        fileTypes: jpg,jpeg,png,webp
+        mimeTypes: jpg,jpeg,png,webp
+        maxFilesize: 2
+        useCaption: false
+        comment: JPEG, PNG or WebP. Up to 2 MiB, 4096 pixels per side, and 12 megapixels.
+

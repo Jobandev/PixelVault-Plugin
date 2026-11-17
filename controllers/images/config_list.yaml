@@ -1,0 +1,13 @@
+title: PixelVault Images
+modelClass: PixelVault\Publishing\Models\Image
+list: $/pixelvault/publishing/models/image/columns.yaml
+recordUrl: pixelvault/publishing/images/update/:id
+recordsPerPage: 20
+defaultSort:
+    column: created_at
+    direction: desc
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: Search image titles
+

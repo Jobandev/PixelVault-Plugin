@@ -1,0 +1,23 @@
+columns:
+    title:
+        label: Title
+        searchable: true
+    owner:
+        label: Owner
+        relation: owner
+        select: login
+    member:
+        label: Member owner
+        relation: member
+        select: name
+    status:
+        label: Status
+    filter:
+        label: Filter
+    published_at:
+        label: Published
+        type: datetime
+    created_at:
+        label: Created
+        type: datetime
+

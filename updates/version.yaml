@@ -1,0 +1,12 @@
+1.0.1:
+    - Create the PixelVault images table.
+    - create_images_table.php
+
+
+1.0.2:
+    - Create the public member account table.
+    - create_members_table.php
+
+1.0.3:
+    - Link published images to public member accounts.
+    - add_member_to_images.php

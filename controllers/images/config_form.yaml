@@ -1,0 +1,13 @@
+name: Image
+modelClass: PixelVault\Publishing\Models\Image
+form: $/pixelvault/publishing/models/image/fields.yaml
+defaultRedirect: pixelvault/publishing/images
+create:
+    title: New Image
+    redirect: pixelvault/publishing/images/update/:id
+    redirectClose: pixelvault/publishing/images
+update:
+    title: Edit Image
+    redirect: pixelvault/publishing/images
+    redirectClose: pixelvault/publishing/images
+
