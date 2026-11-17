@@ -14,3 +14,31 @@ if (password && confirmation) {
     confirmation.addEventListener('input', validatePassword);
 }
 
+const loginForm = document.querySelector('[data-login-form]');
+
+if (loginForm) {
+    const toggle = loginForm.querySelector('[data-password-toggle]');
+    const submit = loginForm.querySelector('[data-login-submit]');
+    const idleLabel = submit.textContent;
+
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+        const show = password.type === 'password';
+        password.type = show ? 'text' : 'password';
+        toggle.textContent = show ? 'Hide password' : 'Show password';
+    });
+
+    loginForm.addEventListener('submit', () => {
+        submit.disabled = true;
+        submit.textContent = 'Signing in...';
+        loginForm.setAttribute('aria-busy', 'true');
+    });
+
+    window.addEventListener('pageshow', () => {
+        submit.disabled = false;
+        submit.textContent = idleLabel;
+        loginForm.removeAttribute('aria-busy');
+        password.type = 'password';
+        toggle.textContent = 'Show password';
+    });
+}

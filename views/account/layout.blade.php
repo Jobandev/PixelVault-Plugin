@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ asset('plugins/pixelvault/publishing/assets/css/account.css') }}">
     <script src="{{ asset('plugins/pixelvault/publishing/assets/js/account.js') }}" defer></script>
 </head>
-<body>
+<body class="@yield('account-page')">
     <header>
         <a class="brand" href="{{ url('/') }}">PixelVault</a>
         <nav aria-label="Account">
@@ -29,7 +29,7 @@
         @if (session('status'))
             <p class="notice" role="status">{{ session('status') }}</p>
         @endif
-        @if ($errors->any())
+        @if ($errors->any() && trim($__env->yieldContent('account-page')) !== 'login-page')
             <ul class="errors" role="alert">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -40,4 +40,3 @@
     </main>
 </body>
 </html>
-

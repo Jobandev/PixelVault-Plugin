@@ -63,6 +63,28 @@ class AccountTest extends TestCase
         $this->assertSame(0, Member::count());
     }
 
+    public function testLoginFormHasCsrfAccessibleControlsAndRequiredValidation(): void
+    {
+        $this->get('/account/login')->assertOk()->assertSee('login-page')
+            ->assertSee('name="_token"', false)->assertSee('autocomplete="current-password"', false)
+            ->assertSee('aria-controls="password"', false)->assertSee('Create an account');
+        $this->from('/account/login')->post('/account/login', [])
+            ->assertRedirect('/account/login')->assertSessionHasErrors(['email', 'password']);
+        $this->get('/account/login')->assertSee('aria-describedby="email-error"', false)
+            ->assertSee('aria-describedby="password-error"', false);
+        $this->assertFalse(MemberAuth::check());
+    }
+
+    public function testLoginIsRateLimited(): void
+    {
+        for ($attempt = 0; $attempt < 10; $attempt++) {
+            $this->postJson('/account/login', [])->assertUnprocessable();
+        }
+
+        $this->postJson('/account/login', [])->assertStatus(429);
+        $this->assertFalse(MemberAuth::check());
+    }
+
     public function testLoginRejectsWrongPasswordThenLogsInAndOut(): void
     {
         $member = $this->member();
@@ -123,4 +145,3 @@ class AccountTest extends TestCase
         return Member::create(['name' => 'Test member', 'email' => $email, 'password' => Hash::make('TestPassword12!')]);
     }
 }
-

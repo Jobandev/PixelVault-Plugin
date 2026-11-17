@@ -58,16 +58,26 @@ class Account
     public function login(Request $request): RedirectResponse
     {
         $this->normalizeEmail($request);
-        $data = $request->validate([
-            'email' => ['required', 'string', 'email', 'max:255'],
-            'password' => ['required', 'string', 'max:72'],
-        ]);
 
-        if (strlen($data['password']) > 72 || str_contains($data['password'], "\0") ||
-            !MemberAuth::attempt($data)) {
-            throw ValidationException::withMessages(['email' => 'The email or password is incorrect.']);
+        try {
+            $data = $request->validate([
+                'email' => ['required', 'string', 'email', 'max:255'],
+                'password' => ['required', 'string', 'max:72'],
+            ]);
+
+            if (strlen($data['password']) > 72 || str_contains($data['password'], "\0") ||
+                !MemberAuth::attempt($data)) {
+                throw ValidationException::withMessages(['email' => 'The email or password is incorrect.']);
+            }
+        } catch (ValidationException $error) {
+            if ($request->expectsJson()) {
+                throw $error;
+            }
+
+            return redirect()->route('pixelvault.login')
+                ->withErrors($error->errors())
+                ->withInput($request->only('email'));
         }
-
         $request->session()->regenerateToken();
 
         return redirect()->route('pixelvault.profile')->with('status', 'You are signed in.');
@@ -107,4 +117,3 @@ class Account
         }
     }
 }
-
