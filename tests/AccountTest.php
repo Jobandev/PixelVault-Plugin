@@ -75,6 +75,18 @@ class AccountTest extends TestCase
         $this->assertFalse(MemberAuth::check());
     }
 
+    public function testInvalidAccountFieldsAreReturnedWithoutFlashingArraysOrPasswords(): void
+    {
+        $this->post('/account/register', [
+            'name' => ['invalid'], 'email' => 'bad email', 'password' => 'do-not-flash',
+        ])->assertRedirect('/account/register')->assertSessionHasErrors(['name', 'email', 'password'])
+            ->assertSessionMissing('_old_input.name')->assertSessionMissing('_old_input.password');
+        $this->get('/account/register')->assertOk()->assertDontSee('do-not-flash');
+
+        $this->postJson('/account/login', ['email' => 'nobody@example.test', 'password' => 'invalid'])
+            ->assertUnprocessable()->assertJsonValidationErrors('email');
+    }
+
     public function testLoginIsRateLimited(): void
     {
         for ($attempt = 0; $attempt < 10; $attempt++) {

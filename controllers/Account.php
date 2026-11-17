@@ -1,6 +1,7 @@
 <?php namespace PixelVault\Publishing\Controllers;
 
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use PixelVault\Publishing\Classes\MemberAuth;
@@ -26,27 +27,30 @@ class Account
         return view('pixelvault-account::guest', ['registering' => $registering]);
     }
 
-    public function register(Request $request): RedirectResponse
+    public function register(Request $request): JsonResponse|RedirectResponse
     {
         $this->normalizeEmail($request);
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:80'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:pixelvault_publishing_members,email'],
-            'password' => ['bail', 'required', 'string', 'min:12', 'confirmed', function ($attribute, $value, $fail) {
-                if (strlen($value) > 72 || str_contains($value, "\0")) {
-                    $fail('Use a password of up to 72 bytes.');
-                }
-            }],
-        ]);
-
         try {
+            $data = $request->validate([
+                'name' => ['required', 'string', 'max:80'],
+                'email' => ['required', 'string', 'email', 'max:255', 'unique:pixelvault_publishing_members,email'],
+                'password' => ['bail', 'required', 'string', 'min:12', 'confirmed', function ($attribute, $value, $fail) {
+                    if (strlen($value) > 72 || str_contains($value, "\0")) {
+                        $fail('Use a password of up to 72 bytes.');
+                    }
+                }],
+            ]);
+
             $member = Member::create([
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => Hash::make($data['password']),
             ]);
         } catch (UniqueConstraintViolationException) {
-            throw ValidationException::withMessages(['email' => 'This email is already registered.']);
+            $error = ValidationException::withMessages(['email' => 'This email is already registered.']);
+            return $this->validationFailure($request, $error, 'pixelvault.register', ['name', 'email']);
+        } catch (ValidationException $error) {
+            return $this->validationFailure($request, $error, 'pixelvault.register', ['name', 'email']);
         }
 
         MemberAuth::login($member);
@@ -55,7 +59,7 @@ class Account
         return redirect()->route('pixelvault.profile')->with('status', 'Your account was created.');
     }
 
-    public function login(Request $request): RedirectResponse
+    public function login(Request $request): JsonResponse|RedirectResponse
     {
         $this->normalizeEmail($request);
 
@@ -70,14 +74,9 @@ class Account
                 throw ValidationException::withMessages(['email' => 'The email or password is incorrect.']);
             }
         } catch (ValidationException $error) {
-            if ($request->expectsJson()) {
-                throw $error;
-            }
-
-            return redirect()->route('pixelvault.login')
-                ->withErrors($error->errors())
-                ->withInput($request->only('email'));
+            return $this->validationFailure($request, $error, 'pixelvault.login', ['email']);
         }
+
         $request->session()->regenerateToken();
 
         return redirect()->route('pixelvault.profile')->with('status', 'You are signed in.');
@@ -88,12 +87,16 @@ class Account
         return view('pixelvault-account::profile', ['member' => MemberAuth::user()]);
     }
 
-    public function updateProfile(Request $request): RedirectResponse
+    public function updateProfile(Request $request): JsonResponse|RedirectResponse
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:80'],
-            'bio' => ['present', 'nullable', 'string', 'max:500'],
-        ]);
+        try {
+            $data = $request->validate([
+                'name' => ['required', 'string', 'max:80'],
+                'bio' => ['present', 'nullable', 'string', 'max:500'],
+            ]);
+        } catch (ValidationException $error) {
+            return $this->validationFailure($request, $error, 'pixelvault.profile', ['name', 'bio']);
+        }
 
         MemberAuth::user()->update($data);
 
@@ -107,6 +110,24 @@ class Account
         $request->session()->regenerate(true);
 
         return redirect()->route('pixelvault.login')->with('status', 'You are signed out.');
+    }
+
+    private function validationFailure(
+        Request $request,
+        ValidationException $error,
+        string $route,
+        array $fields
+    ): JsonResponse|RedirectResponse {
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => $error->getMessage(),
+                'errors' => $error->errors(),
+            ], $error->status);
+        }
+
+        return redirect()->route($route)
+            ->withErrors($error->errors())
+            ->withInput(array_filter($request->only($fields), 'is_string'));
     }
 
     private function normalizeEmail(Request $request): void
