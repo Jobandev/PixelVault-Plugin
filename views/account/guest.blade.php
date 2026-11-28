@@ -32,10 +32,10 @@
             @error('password') <p class="login-field-error" id="password-error" role="alert">{{ $message }}</p> @enderror
         @endunless
         @if ($registering)
-            <small id="password-hint">Use at least 6 characters.</small>
+            <small id="password-hint">Use at least 12 characters.</small>
             <label for="password_confirmation">Confirm password</label>
             <input id="password_confirmation" name="password_confirmation" type="password"
-                autocomplete="new-password" minlength="6" maxlength="72" required>
+                autocomplete="new-password" minlength="12" maxlength="72" required>
         @endif
         <button type="submit" @unless ($registering) data-login-submit @endunless>{{ $registering ? 'Create account' : 'Sign in' }}</button>
         @unless ($registering)
