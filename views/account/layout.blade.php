@@ -12,7 +12,7 @@
         <div class="account-header-inner">
             <a class="brand" href="{{ url('/') }}">PixelVault</a>
             <nav aria-label="Account">
-                <a class="nav-link" href="{{ url('/gallery') }}">Explore gallery</a>
+                <a class="nav-link" href="{{ url('/gallery') }}">Explore</a>
                 @if (\PixelVault\Publishing\Classes\MemberAuth::check())
                     <a class="nav-link" href="{{ url('/my-images') }}">My images</a>
                     <a class="nav-link" href="{{ route('pixelvault.profile') }}">Profile</a>
