@@ -38,5 +38,11 @@
         @endif
         @yield('content')
     </main>
+    <footer class="account-footer">
+        <nav aria-label="Footer">
+            <a class="brand" href="{{ url('/') }}">PixelVault</a>
+            <a class="footer-link" href="{{ url('/gallery') }}">Explore gallery</a>
+        </nav>
+    </footer>
 </body>
 </html>
