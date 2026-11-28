@@ -1,48 +1,44 @@
 * { box-sizing: border-box; }
-body { margin: 0; background: #f5f3ef; color: #20241f; font: 1rem/1.55 system-ui, sans-serif; }
+body { margin: 0; background: #eff8ea; color: #17351e; font: 1rem/1.55 system-ui, sans-serif; }
 header, nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-header { justify-content: space-between; padding: 1rem clamp(1rem, 5vw, 4rem); border-bottom: 1px solid #d8dad2; }
-a { color: #234b37; }
+header { justify-content: space-between; padding: 1rem clamp(1rem, 5vw, 4rem); border-bottom: 1px solid #b8cfb1; }
+a { color: #24582c; }
 .brand { color: inherit; font-size: 1.35rem; font-weight: 750; text-decoration: none; }
-main { width: min(34rem, calc(100% - 2rem)); margin: clamp(2rem, 8vw, 5rem) auto; padding: clamp(1.25rem, 4vw, 2rem); background: #fff; border-radius: .75rem; }
-h1 { margin-top: 0; line-height: 1.1; }
+main { width: min(34rem, calc(100% - 2rem)); margin: clamp(2rem, 8vw, 5rem) auto; padding: clamp(1.25rem, 4vw, 2rem); background: #fafff8; border: 1px solid #b8cfb1; border-radius: .75rem; }
+h1 { margin-top: 0; font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 800; line-height: 1.06; letter-spacing: -.04em; }
 .account-form { display: grid; gap: .55rem; }
 label { margin-top: .5rem; font-weight: 650; }
 input, textarea, button { font: inherit; border-radius: .35rem; }
-input, textarea { width: 100%; border: 1px solid #727b70; padding: .5rem .65rem; }
-button { width: fit-content; padding: .55rem .9rem; border: 1px solid #234b37; background: #234b37; color: white; cursor: pointer; }
+input, textarea { width: 100%; border: 1px solid #66836b; padding: .5rem .65rem; }
+button { width: fit-content; padding: .55rem .9rem; border: 1px solid #24582c; background: #24582c; color: white; cursor: pointer; }
 .account-form button { margin-top: .75rem; }
-.subtle { background: transparent; color: #234b37; }
-:focus-visible { outline: 3px solid #93631c; outline-offset: 2px; }
+.subtle { background: transparent; color: #24582c; }
+:focus-visible { outline: 3px solid #34763e; outline-offset: 2px; }
 .notice, .errors { padding: .65rem 1rem; border-radius: .35rem; overflow-wrap: anywhere; }
 .notice { background: #e6f3e9; }
 .errors { padding-left: 2rem; background: #ffe7e4; }
 
-.login-page { background: #f7f4ed; color: #272521; }
-.login-page header { border-color: #d9d0c2; }
-.login-page a { color: #7b351e; text-underline-offset: .2em; }
-.login-page .brand { color: inherit; font: 700 1.5rem Georgia, serif; }
+.login-page a { text-underline-offset: .2em; }
+.login-page .brand { font-size: 1.5rem; }
 .login-page main {
-    background: #fffdf8;
-    border: 1px solid #d9d0c2;
     padding: clamp(1.25rem, 5vw, 2.5rem);
 }
-.login-page h1 { font: 400 clamp(2.35rem, 7vw, 3.5rem)/1 Georgia, serif; letter-spacing: -.04em; margin-bottom: .55rem; }
-.login-intro { margin: 0 0 1.3rem; color: #625b51; }
+.login-page h1 { margin-bottom: .55rem; }
+.login-intro { margin: 0 0 1.3rem; color: #405b44; font-weight: 650; }
 .login-page .account-form { gap: .6rem; }
-.login-page input { min-width: 0; min-height: 2.85rem; border-color: #8d8273; }
+.login-page input { min-width: 0; min-height: 2.85rem; }
 .login-page input[aria-invalid="true"] { border-color: #a0402b; }
 .login-password { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
 .login-password input { flex: 1 1 8rem; }
 .login-page .login-toggle {
     margin: 0;
     min-height: 2.85rem;
-    color: #7b351e;
+    color: #24582c;
     background: transparent;
-    border-color: #8d8273;
+    border-color: #66836b;
 }
-.login-page [data-login-submit] { width: 100%; min-height: 2.85rem; background: #7b351e; border-color: #7b351e; font-weight: 700; }
-.login-page [data-login-submit]:hover { background: #55200f; }
+.login-page [data-login-submit] { width: 100%; min-height: 2.85rem; font-weight: 700; }
+.login-page [data-login-submit]:hover { background: #173e20; }
 .login-page [data-login-submit]:disabled { opacity: .7; cursor: wait; }
 .login-field-error { margin: 0; color: #892d20; }
-.login-register { margin: .6rem 0 0; color: #625b51; }
+.login-register { margin: .6rem 0 0; color: #405b44; }
