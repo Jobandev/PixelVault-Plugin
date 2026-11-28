@@ -26,11 +26,14 @@ class AccountTest extends TestCase
 
     public function testRegistrationNormalizesEmailAndSignsInWithHashedPassword(): void
     {
-        $this->get('/account/register')->assertOk()->assertSee('Confirm password');
-        $this->post('/account/register', $this->registration())->assertRedirect('/account/profile');
+        $this->get('/account/register')->assertOk()->assertSee('Confirm password')
+            ->assertSee('Use at least 6 characters.')->assertSee('minlength="6"', false);
+        $this->post('/account/register', array_replace($this->registration(), [
+            'password' => 'Test12', 'password_confirmation' => 'Test12',
+        ]))->assertRedirect('/account/profile');
 
         $member = Member::where('email', 'member@example.test')->firstOrFail();
-        $this->assertTrue(Hash::check('TestPassword12!', $member->password));
+        $this->assertTrue(Hash::check('Test12', $member->password));
         $this->assertSame($member->id, MemberAuth::id());
         $this->get('/account/profile')->assertOk()->assertSee('Your account was created.')
             ->assertSee('member@example.test')->assertSee('Sign out')->assertDontSee($member->password);
@@ -50,9 +53,9 @@ class AccountTest extends TestCase
         $this->assertFalse(MemberAuth::check());
     }
 
-    public function testRegistrationRejectsArrayAndOverlongBytePasswords(): void
+    public function testRegistrationRejectsShortArrayAndOverlongBytePasswords(): void
     {
-        foreach ([['invalid'], str_repeat("\u{00E9}", 37)] as $value) {
+        foreach (['short', ['invalid'], str_repeat("\u{00E9}", 37)] as $value) {
             $data = $this->registration();
             $data['password'] = $value;
             $data['password_confirmation'] = $value;

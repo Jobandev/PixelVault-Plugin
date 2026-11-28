@@ -34,7 +34,7 @@ class Account
             $data = $request->validate([
                 'name' => ['required', 'string', 'max:80'],
                 'email' => ['required', 'string', 'email', 'max:255', 'unique:pixelvault_publishing_members,email'],
-                'password' => ['bail', 'required', 'string', 'min:12', 'confirmed', function ($attribute, $value, $fail) {
+                'password' => ['bail', 'required', 'string', 'min:6', 'confirmed', function ($attribute, $value, $fail) {
                     if (strlen($value) > 72 || str_contains($value, "\0")) {
                         $fail('Use a password of up to 72 bytes.');
                     }
