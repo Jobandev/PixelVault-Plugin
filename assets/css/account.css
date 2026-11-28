@@ -1,6 +1,6 @@
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #f8faf7; color: #171b17; font: 1rem/1.55 system-ui, sans-serif; }
+body { margin: 0; background: #29302b; color: #171b17; font: 1rem/1.55 system-ui, sans-serif; }
 .account-header { padding: 1rem 1rem .25rem; }
 .account-header-inner, .account-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
 a { color: #24572b; }
