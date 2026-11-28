@@ -8,21 +8,24 @@
     <script src="{{ asset('plugins/pixelvault/publishing/assets/js/account.js') }}" defer></script>
 </head>
 <body class="@yield('account-page')">
-    <header>
-        <a class="brand" href="{{ url('/') }}">PixelVault</a>
-        <nav aria-label="Account">
-            @if (\PixelVault\Publishing\Classes\MemberAuth::check())
-                <a href="{{ url('/my-images') }}">My images</a>
-                <a href="{{ route('pixelvault.profile') }}">Profile</a>
-                <form action="{{ route('pixelvault.logout') }}" method="post">
-                    @csrf
-                    <button class="subtle" type="submit">Sign out</button>
-                </form>
-            @else
-                <a href="{{ route('pixelvault.login') }}">Sign in</a>
-                <a href="{{ route('pixelvault.register') }}">Create account</a>
-            @endif
-        </nav>
+    <header class="account-header">
+        <div class="account-header-inner">
+            <a class="brand" href="{{ url('/') }}">PixelVault</a>
+            <nav aria-label="Account">
+                <a class="nav-link" href="{{ url('/gallery') }}">Explore gallery</a>
+                @if (\PixelVault\Publishing\Classes\MemberAuth::check())
+                    <a class="nav-link" href="{{ url('/my-images') }}">My images</a>
+                    <a class="nav-link" href="{{ route('pixelvault.profile') }}">Profile</a>
+                    <form action="{{ route('pixelvault.logout') }}" method="post">
+                        @csrf
+                        <button class="subtle" type="submit">Sign out</button>
+                    </form>
+                @else
+                    <a class="nav-link" href="{{ route('pixelvault.login') }}">Sign in</a>
+                    <a class="nav-link" href="{{ route('pixelvault.register') }}">Create account</a>
+                @endif
+            </nav>
+        </div>
     </header>
     <main>
         <h1>@yield('title')</h1>
@@ -38,11 +41,5 @@
         @endif
         @yield('content')
     </main>
-    <footer class="account-footer">
-        <nav aria-label="Footer">
-            <a class="brand" href="{{ url('/') }}">PixelVault</a>
-            <a class="footer-link" href="{{ url('/gallery') }}">Explore gallery</a>
-        </nav>
-    </footer>
 </body>
 </html>
