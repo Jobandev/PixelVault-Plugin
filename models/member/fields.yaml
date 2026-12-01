@@ -1,0 +1,17 @@
+fields:
+    name:
+        label: Name
+        required: true
+    email:
+        label: Email
+        type: email
+        required: true
+    bio:
+        label: Bio
+        type: textarea
+    new_password:
+        label: Password
+        type: password
+        comment: Use at least 12 characters and at most 72 bytes. Leave blank when editing to keep the current password.
+        attributes:
+            autocomplete: new-password

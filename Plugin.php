@@ -51,6 +51,11 @@ class Plugin extends PluginBase
     public function registerPermissions()
     {
         return [
+            'pixelvault.publishing.manage_members' => [
+                'tab' => 'PixelVault',
+                'label' => 'Create, edit, and delete public PixelVault members',
+                'roles' => [UserRole::CODE_DEVELOPER],
+            ],
             'pixelvault.publishing.manage_images' => [
                 'tab' => 'PixelVault',
                 'label' => 'Create, edit, and delete PixelVault images',
@@ -68,6 +73,13 @@ class Plugin extends PluginBase
                 'icon' => 'icon-camera',
                 'permissions' => ['pixelvault.publishing.manage_images'],
                 'order' => 150,
+            ],
+            'members' => [
+                'label' => 'PixelVault Members',
+                'url' => Backend::url('pixelvault/publishing/members'),
+                'icon' => 'icon-users',
+                'permissions' => ['pixelvault.publishing.manage_members'],
+                'order' => 151,
             ],
         ];
     }

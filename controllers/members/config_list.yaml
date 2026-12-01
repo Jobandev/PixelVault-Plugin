@@ -1,0 +1,9 @@
+title: PixelVault Members
+modelClass: PixelVault\Publishing\Models\Member
+list: $/pixelvault/publishing/models/member/columns.yaml
+recordUrl: pixelvault/publishing/members/update/:id
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: Search member names and emails

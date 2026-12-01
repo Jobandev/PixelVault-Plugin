@@ -1,0 +1,10 @@
+name: Member
+modelClass: PixelVault\Publishing\Models\Member
+form: $/pixelvault/publishing/models/member/fields.yaml
+defaultRedirect: pixelvault/publishing/members
+create:
+    title: New Member
+    redirect: pixelvault/publishing/members/update/:id
+update:
+    title: Edit Member
+    redirect: pixelvault/publishing/members
